@@ -35,6 +35,49 @@ export type CaseStudy = {
   liveUrl: string | null;
 };
 
+/** Set to true only after real, approved testimonials are added. */
+export const SHOW_TESTIMONIALS = false;
+
+/** Existing figures only — do not invent new stats. */
+export const STATS = {
+  PROJECTS: {
+    value: "30+",
+    en: "projects delivered",
+    sq: "projekte të dorëzuara",
+  },
+  RESPONSE_TIME: {
+    value: "24h",
+    en: "average response time",
+    sq: "kohë mesatare përgjigjeje",
+  },
+  BUSINESSES: {
+    value: "20+",
+    en: "businesses supported",
+    sq: "biznese të mbështetura",
+  },
+  YEARS: {
+    value: "4+",
+    en: "years of experience",
+    sq: "vite përvojë",
+  },
+} as const;
+
+/** Badge copy and live URL for each case study. One place to edit. */
+export const CASE_META = {
+  Tavolina: {
+    liveUrl: null as string | null,
+    badge: { en: "Concept project", sq: "Projekt koncept" },
+  },
+  "Stitch Bear": {
+    liveUrl: null as string | null,
+    badge: { en: "Concept project", sq: "Projekt koncept" },
+  },
+  AutoRent: {
+    liveUrl: "https://www.rentalcaral.com/",
+    badge: { en: "Live project", sq: "Projekt live" },
+  },
+} as const;
+
 export const PROJECTS: CaseStudy[] = [
   {
     slug: "stitch-bear",
@@ -179,32 +222,12 @@ export const FAQS = [
   },
 ] as const;
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "Clear communication and a system that saves us time every day.",
-    name: "Ardit K.",
-    role: "Restaurant owner",
-    company: "Tavolina",
-    placeholder: true,
-  },
-  {
-    quote:
-      "The website finally feels like our brand, and ordering is much simpler.",
-    name: "Elena M.",
-    role: "Founder",
-    company: "Stitch Bear",
-    placeholder: true,
-  },
-  {
-    quote:
-      "From idea to launch, every step was organised and transparent.",
-    name: "John L.",
-    role: "Operations",
-    company: "AutoRent",
-    placeholder: true,
-  },
-] as const;
+export const TESTIMONIALS: {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+}[] = [];
 
 export const CTA = {
   mid: {

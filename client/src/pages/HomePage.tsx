@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent, MouseEvent, ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { Logo } from "../components/Logo";
+import { LangSwitch } from "../components/LangSwitch";
 import { Seo } from "../components/Seo";
+import { useLanguage } from "../i18n/LanguageContext";
+import { CASE_META, PACKAGES, SHOW_TESTIMONIALS, STATS, TESTIMONIALS } from "../lib/content";
 import { SITE } from "../lib/site";
 
-type Language = "sq" | "en";
 type IconName =
   | "arrow"
   | "bag"
@@ -481,17 +484,6 @@ const faqData = {
   ],
 };
 
-function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <a className={`logo ${light ? "logo-light" : ""}`} href="/" aria-label="DevByLand home">
-      <span className="logo-mark">D</span>
-      <span>
-        DevBy<span>Land</span>
-      </span>
-    </a>
-  );
-}
-
 function SectionHeading({
   eyebrow,
   title,
@@ -636,7 +628,7 @@ function AnimatedNumber({ value }: { value: string }) {
 }
 
 export function HomePage() {
-  const [language, setLanguage] = useState<Language>("en");
+  const { lang: language } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [scrolled, setScrolled] = useState(false);
@@ -646,10 +638,6 @@ export function HomePage() {
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const t = copy[language];
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
@@ -802,19 +790,13 @@ export function HomePage() {
                 </a>
               )
             )}
+            <div className="nav-lang nav-lang--menu">
+              <LangSwitch />
+            </div>
           </nav>
           <div className="nav-actions">
-            <div className="lang-switch" aria-label="Language selector">
-              {(["sq", "en"] as Language[]).map((lang) => (
-                <button
-                  className={language === lang ? "active" : ""}
-                  key={lang}
-                  onClick={() => setLanguage(lang)}
-                  aria-pressed={language === lang}
-                >
-                  {lang.toUpperCase()}
-                </button>
-              ))}
+            <div className="nav-lang nav-lang--bar">
+              <LangSwitch />
             </div>
             <Link className="btn btn-primary nav-cta" to="/contact" onClick={() => setMenuOpen(false)}>
               {t.quote}
@@ -905,7 +887,7 @@ export function HomePage() {
               <span className="abstract-shape shape-tag" aria-hidden="true">
                 {"</>"}
               </span>
-              <div className="showcase-card">
+              <div className="showcase-card" aria-hidden="true">
                 <div className="showcase-topbar">
                   <div>
                     <span />
@@ -1013,10 +995,12 @@ export function HomePage() {
 
         <section className="stats-section">
           <div className="container stats-grid">
-            {t.stats.map(([number, label]) => (
-              <div className="stat reveal" key={label}>
-                <AnimatedNumber value={number} />
-                <span>{label}</span>
+            {(
+              ["PROJECTS", "RESPONSE_TIME", "BUSINESSES", "YEARS"] as const
+            ).map((key) => (
+              <div className="stat reveal" key={key}>
+                <AnimatedNumber value={STATS[key].value} />
+                <span>{STATS[key][language]}</span>
               </div>
             ))}
           </div>
@@ -1045,6 +1029,9 @@ export function HomePage() {
                       <p>{project.type}</p>
                     </div>
                     <h3>{project.name}</h3>
+                    <p className="case-badge">
+                      {CASE_META[project.name as keyof typeof CASE_META].badge[language]}
+                    </p>
                     <p className="project-headline">{project.headline}</p>
                     <dl className="project-details">
                       <div>
@@ -1066,21 +1053,16 @@ export function HomePage() {
                           <span key={tag}>{tag}</span>
                         ))}
                       </div>
-                      {project.name === "AutoRent" ? (
+                      {CASE_META[project.name as keyof typeof CASE_META].liveUrl ? (
                         <a
-                          href="https://www.rentalcaral.com/"
+                          href={CASE_META[project.name as keyof typeof CASE_META].liveUrl!}
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {t.viewCase}
+                          {language === "sq" ? "Shiko faqen live" : "View live site"}
                           <Icon name="arrow" size={17} />
                         </a>
-                      ) : (
-                        <a href="#contact">
-                          {t.viewCase}
-                          <Icon name="arrow" size={17} />
-                        </a>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </article>
@@ -1089,63 +1071,32 @@ export function HomePage() {
           </div>
         </section>
 
+        {SHOW_TESTIMONIALS && (
         <section className="section testimonials">
           <div className="container">
             <SectionHeading eyebrow={t.feedbackEyebrow} title={t.feedbackTitle} />
             <div className="testimonial-grid">
-              {[
-                [
-                  "AK",
-                  "Ardit K.",
-                  "Restaurant owner",
-                  "Tavolina",
-                  language === "sq"
-                    ? "Komunikim i qartë dhe një sistem që na kursen kohë çdo ditë."
-                    : "Clear communication and a system that saves us time every day.",
-                ],
-                [
-                  "EM",
-                  "Elena M.",
-                  "Founder",
-                  "Stitch Bear",
-                  language === "sq"
-                    ? "Faqja tani ndihet si marka jonë dhe porositë janë shumë më të thjeshta."
-                    : "The website now feels like our brand, and ordering is much simpler.",
-                ],
-                [
-                  "JL",
-                  "John L.",
-                  "Operations",
-                  "AutoRent",
-                  language === "sq"
-                    ? "Nga ideja te lançimi, çdo hap ishte i organizuar dhe transparent."
-                    : "From idea to launch, every step was organised and transparent.",
-                ],
-              ].map(([initials, name, role, company, quote], index) => (
+              {TESTIMONIALS.map((item, index) => (
                 <article
                   className="testimonial-card reveal"
-                  key={name}
+                  key={item.name}
                   style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
                 >
-                  <div className="stars" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </div>
-                  <blockquote>“{quote}”</blockquote>
+                  <blockquote>“{item.quote}”</blockquote>
                   <footer>
-                    <span className="avatar">{initials}</span>
                     <div>
-                      <strong>{name}</strong>
+                      <strong>{item.name}</strong>
                       <p>
-                        {role}, {company}
+                        {item.role}, {item.company}
                       </p>
                     </div>
                   </footer>
-                  <small>{t.placeholder}</small>
                 </article>
               ))}
             </div>
           </div>
         </section>
+        )}
 
         <section className="section process-section" id="process">
           <div className="container">
@@ -1204,7 +1155,7 @@ export function HomePage() {
                   <h3>{plan.name}</h3>
                   <p className="price">
                     <small>{t.from}</small>
-                    <strong>€{plan.price}</strong>
+                    <strong>€{PACKAGES[index].priceValue}</strong>
                   </p>
                   <p className="price-desc">{plan.timeline}</p>
                   <ul>
@@ -1229,8 +1180,8 @@ export function HomePage() {
             <p className="pricing-note">
               <Icon name="shield" size={18} />{" "}
               {language === "sq"
-                ? "Çmim fiks pas briefing-ut. Oferta brenda 24 orëve."
-                : "Fixed price after a short brief. Final quote within 24 hours."}
+                ? "Ofertë fikse brenda 24 orëve."
+                : "Fixed quote within 24 hours."}
             </p>
           </div>
         </section>
@@ -1370,7 +1321,7 @@ export function HomePage() {
                   : t.send}
                 <Icon name="arrow" />
               </button>
-              <small>
+              <small role="status" aria-live="polite">
                 {formStatus === "success"
                   ? language === "sq"
                     ? "Faleminderit! Mesazhi u dërgua."

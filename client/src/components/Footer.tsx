@@ -1,45 +1,46 @@
 import { Link } from "react-router-dom";
+import { Logo } from "./Logo";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getUi } from "../i18n/ui";
 import { SITE } from "../lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { lang } = useLanguage();
+  const t = getUi(lang);
 
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Link className="logo logo-light" to="/" aria-label={`${SITE.name} home`}>
-            <span className="logo-mark">D</span>
-            <span>
-              DevBy<span>Land</span>
-            </span>
-          </Link>
-          <p>
-            Fast websites and web systems for businesses that want more
-            customers and less manual work.
-          </p>
+          <Logo light />
+          <p>{t.footer.blurb}</p>
           <span>{SITE.address}</span>
         </div>
         <div>
-          <h3>Services</h3>
-          <Link to="/services/web-development">Websites</Link>
-          <Link to="/services/ecommerce">E-commerce</Link>
-          <Link to="/services/custom-systems">Custom systems</Link>
-          <Link to="/services/maintenance">Maintenance</Link>
+          <h3>{t.footer.services}</h3>
+          <Link to="/services/web-development">{t.footer.websites}</Link>
+          <Link to="/services/ecommerce">{t.footer.ecommerce}</Link>
+          <Link to="/services/custom-systems">{t.footer.custom}</Link>
+          <Link to="/services/maintenance">{t.footer.maintenance}</Link>
         </div>
         <div>
-          <h3>Company</h3>
-          <Link to="/projects">Work</Link>
-          <a href="/#process">Process</a>
-          <a href="/#pricing">Pricing</a>
-          <a href="/#faq">FAQ</a>
-          <Link to="/contact">Contact</Link>
+          <h3>{t.footer.company}</h3>
+          <Link to="/projects">{t.footer.work}</Link>
+          <a href="/#process">{t.footer.process}</a>
+          <a href="/#pricing">{t.footer.pricing}</a>
+          <a href="/#faq">{t.footer.faq}</a>
+          <Link to="/contact">{t.footer.contact}</Link>
         </div>
         <div>
-          <h3>Contact</h3>
+          <h3>{t.footer.contact}</h3>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={`tel:${SITE.phoneE164}`}>{SITE.phoneDisplay}</a>
-          <a href={SITE.whatsappUrl} target="_blank" rel="noreferrer">
+          <a
+            href={`${SITE.whatsappUrl}?text=${encodeURIComponent(getUi(lang).whatsappMessage)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
             WhatsApp
           </a>
           <a href={SITE.instagram} target="_blank" rel="noreferrer">
@@ -52,11 +53,11 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <p>
-          © {year} {SITE.name}. All rights reserved.
+          © {year} {SITE.name}. {t.footer.rights}
         </p>
         <div>
-          <Link to="/privacy">Privacy</Link>
-          <Link to="/terms">Terms</Link>
+          <Link to="/privacy">{t.footer.privacy}</Link>
+          <Link to="/terms">{t.footer.terms}</Link>
         </div>
       </div>
     </footer>

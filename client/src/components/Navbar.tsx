@@ -1,18 +1,23 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { SITE } from "../lib/site";
-
-const links = [
-  { to: "/services", label: "Services", kind: "route" },
-  { to: "/projects", label: "Work", kind: "route" },
-  { to: "/#process", label: "Process", kind: "hash" },
-  { to: "/#pricing", label: "Pricing", kind: "hash" },
-  { to: "/contact", label: "Contact", kind: "route" },
-] as const;
+import { LangSwitch } from "./LangSwitch";
+import { Logo } from "./Logo";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getUi } from "../i18n/ui";
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { lang } = useLanguage();
+  const t = getUi(lang);
+
+  const links = [
+    { to: "/services", label: t.nav.services, kind: "route" },
+    { to: "/projects", label: t.nav.work, kind: "route" },
+    { to: "/#process", label: t.nav.process, kind: "hash" },
+    { to: "/#pricing", label: t.nav.pricing, kind: "hash" },
+    { to: "/contact", label: t.nav.contact, kind: "route" },
+  ] as const;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -31,12 +36,7 @@ export function Navbar() {
   return (
     <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
       <div className="nav-wrap">
-        <Link className="logo logo-light" to="/" aria-label={`${SITE.name} home`}>
-          <span className="logo-mark">D</span>
-          <span>
-            DevBy<span>Land</span>
-          </span>
-        </Link>
+        <Logo light />
 
         <nav
           className={menuOpen ? "nav-links open" : "nav-links"}
@@ -58,18 +58,24 @@ export function Navbar() {
               </Link>
             )
           )}
+          <div className="nav-lang nav-lang--menu">
+            <LangSwitch />
+          </div>
         </nav>
 
         <div className="nav-actions">
+          <div className="nav-lang nav-lang--bar">
+            <LangSwitch />
+          </div>
           <Link className="btn btn-primary nav-cta" to="/contact">
-            Get a quote
+            {t.nav.quote}
           </Link>
           <button
             className="menu-toggle"
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.nav.close : t.nav.menu}
           >
             <svg
               aria-hidden="true"

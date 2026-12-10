@@ -6,10 +6,14 @@ import { CtaBand } from "../components/CtaBand";
 import { Seo } from "../components/Seo";
 import { useReveal } from "../hooks/useReveal";
 import { SERVICES, SITE } from "../lib/site";
-import { CTA, PACKAGES, SERVICES_SECTION } from "../lib/content";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getUi } from "../i18n/ui";
+import { PACKAGES, SERVICES_SECTION } from "../lib/content";
 
 export function ServicesPage() {
   useReveal();
+  const { lang } = useLanguage();
+  const t = getUi(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -32,7 +36,6 @@ export function ServicesPage() {
         title="Services | Websites, E-commerce & Custom Web Apps"
         description={`${SERVICES_SECTION.title}. Starter from €150, web + features from €350, full platform from €550.`}
         path="/services"
-        keywords={`${SITE.keywords}, web agency Europe`}
         jsonLd={jsonLd}
       />
       <Navbar />
@@ -80,12 +83,9 @@ export function ServicesPage() {
       <section className="section pricing-section" id="packages">
         <div className="container">
           <header className="section-heading reveal">
-            <p className="eyebrow">Indicative pricing</p>
-            <h2>Starting prices. Fixed quote in 24 hours.</h2>
-            <p className="section-intro">
-              These are starting points for European clients. Your final
-              fixed-price quote follows a short brief.
-            </p>
+            <p className="eyebrow">{t.services.pricingEyebrow}</p>
+            <h2>{t.services.pricingTitle}</h2>
+            <p className="section-intro">{t.services.pricingText}</p>
           </header>
           <div className="pricing-grid">
             {PACKAGES.map((pkg, index) => (
@@ -94,7 +94,7 @@ export function ServicesPage() {
                 key={pkg.name}
                 style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
               >
-                {pkg.featured && <span className="popular-badge">Most requested</span>}
+                {pkg.featured && <span className="popular-badge">{t.services.popular}</span>}
                 <h3>{pkg.name}</h3>
                 <p className="price">
                   <strong>{pkg.price}</strong>
@@ -119,7 +119,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <CtaBand title={CTA.mid.title} text={CTA.mid.text} cta={CTA.mid.cta} />
+      <CtaBand variant="mid" />
       <Footer />
     </>
   );

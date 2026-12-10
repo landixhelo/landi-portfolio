@@ -6,8 +6,6 @@ import { CtaBand } from "../components/CtaBand";
 import { Seo } from "../components/Seo";
 import { useReveal } from "../hooks/useReveal";
 import { getService, SERVICES, SITE } from "../lib/site";
-import { CTA } from "../lib/content";
-
 export function ServiceDetailPage() {
   useReveal();
   const { slug = "" } = useParams();
@@ -70,7 +68,6 @@ export function ServiceDetailPage() {
         title={service.title}
         description={service.description}
         path={`/services/${service.slug}`}
-        keywords={`${service.name}, ${SITE.keywords}`}
         jsonLd={jsonLd}
       />
       <Navbar />
@@ -170,7 +167,7 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
-      <CtaBand title={CTA.final.title} text={CTA.final.text} cta={CTA.final.cta} />
+      <CtaBand variant="final" />
       <Footer />
     </>
   );

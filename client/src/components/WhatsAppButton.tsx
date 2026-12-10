@@ -1,15 +1,18 @@
+import { useLanguage } from "../i18n/LanguageContext";
+import { getUi } from "../i18n/ui";
 import { SITE } from "../lib/site";
 
 export function WhatsAppButton() {
+  const { lang } = useLanguage();
+  const t = getUi(lang);
+
   return (
     <a
       className="whatsapp-float"
-      href={`${SITE.whatsappUrl}?text=${encodeURIComponent(
-        "Hi DevByLand! I’d like to talk about a project."
-      )}`}
+      href={`${SITE.whatsappUrl}?text=${encodeURIComponent(t.whatsappMessage)}`}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label={t.whatsapp}
     >
       <svg
         aria-hidden="true"

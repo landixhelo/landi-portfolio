@@ -1,7 +1,7 @@
 export const SITE = {
   name: "DevByLand",
   url: "https://www.devbyland.com",
-  email: "devbyland@gmail.com",
+  email: "hello@devbyland.com",
   phoneDisplay: "+355 68 900 1257",
   phoneE164: "+355689001257",
   whatsappUrl: "https://wa.me/355689001257",
@@ -12,21 +12,11 @@ export const SITE = {
     lat: 41.3275,
     lng: 19.8187,
   },
-  ogImage: "https://www.devbyland.com/img/logo.png",
+  ogImage: "https://www.devbyland.com/img/og.png",
   defaultTitle:
     "DevByLand | Websites & web apps for hospitality, rental and retail",
   defaultDescription:
     "Tirana-based web studio working with European clients on CET hours. Starter websites from €150, web + features from €350, full platforms from €550. Fixed quote within 24 hours.",
-  keywords: [
-    "web developer Albania",
-    "website agency Europe",
-    "e-commerce developer",
-    "booking system development",
-    "hospitality website",
-    "rental booking software",
-    "React Node.js agency",
-    "DevByLand",
-  ].join(", "),
 } as const;
 
 export type ServiceSlug =

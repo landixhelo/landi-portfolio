@@ -4,6 +4,8 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { Seo } from "../components/Seo";
 import { useReveal } from "../hooks/useReveal";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getUi } from "../i18n/ui";
 import { BUDGET_RANGES, PROJECT_TYPES } from "../lib/content";
 import { SITE } from "../lib/site";
 
@@ -11,6 +13,8 @@ type Status = "idle" | "loading" | "success" | "error";
 
 export function ContactPage() {
   useReveal();
+  const { lang } = useLanguage();
+  const t = getUi(lang);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -35,7 +39,7 @@ export function ContactPage() {
 
     if (!terms || name.length < 2 || message.length < 10 || !email) {
       setStatus("error");
-      setErrorMsg("Please fill in name, email, message and accept the terms.");
+      setErrorMsg(t.contact.errorFields);
       return;
     }
 
@@ -89,27 +93,22 @@ export function ContactPage() {
         title="Get a Quote | DevByLand"
         description="Request a fixed-price quote within 24 hours. Starter from €150, web + features from €350, full platform from €550."
         path="/contact"
-        keywords={`get a quote, web development Europe, ${SITE.keywords}`}
       />
       <Navbar />
 
       <header className="page-hero">
         <div className="container">
-          <p className="eyebrow">Contact</p>
-          <h1>Get a quote</h1>
-          <p className="section-intro">
-            Tell us about your project. You get a clear fixed-price quote within
-            24 hours on CET hours. Starter from €150 · Web + features from €350 ·
-            Full platform from €550.
-          </p>
+          <p className="eyebrow">{t.contact.eyebrow}</p>
+          <h1>{t.contact.title}</h1>
+          <p className="section-intro">{t.contact.intro}</p>
         </div>
       </header>
 
       <section className="contact-section" id="contact-us">
         <div className="container contact-grid">
           <div className="contact-copy reveal">
-            <p className="eyebrow">Reach us</p>
-            <h2>Your project starts with a short brief</h2>
+            <p className="eyebrow">{t.contact.reach}</p>
+            <h2>{t.contact.start}</h2>
             <p>
               Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               <br />
@@ -127,14 +126,14 @@ export function ContactPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Message on WhatsApp
+              {t.contact.whatsapp}
             </a>
           </div>
 
           <form className="contact-form reveal" onSubmit={onSubmit}>
             {status === "success" && (
               <p className="form-alert form-alert--ok" role="status">
-                Message sent. We’ll reply within one business day.
+                {t.contact.success}
               </p>
             )}
             {status === "error" && (
@@ -152,7 +151,7 @@ export function ContactPage() {
 
             <div className="field-row">
               <label>
-                Name
+                {t.contact.name}
                 <input
                   name="name"
                   type="text"
@@ -163,7 +162,7 @@ export function ContactPage() {
                 />
               </label>
               <label>
-                Email
+                {t.contact.email}
                 <input
                   name="email"
                   type="email"
@@ -174,17 +173,17 @@ export function ContactPage() {
               </label>
             </div>
             <label>
-              Company
+              {t.contact.company}
               <input
                 name="company"
                 type="text"
                 autoComplete="organization"
-                placeholder="Company name"
+                placeholder={t.contact.company}
               />
             </label>
             <div className="field-row">
               <label>
-                Project type
+                {t.contact.project}
                 <select name="projectType" defaultValue={PROJECT_TYPES[0]} required>
                   {PROJECT_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -194,7 +193,7 @@ export function ContactPage() {
                 </select>
               </label>
               <label>
-                Budget range
+                {t.contact.budget}
                 <select name="budget" defaultValue="Not sure yet" required>
                   {BUDGET_RANGES.map((range) => (
                     <option key={range} value={range}>
@@ -205,20 +204,20 @@ export function ContactPage() {
               </label>
             </div>
             <label>
-              Message
+              {t.contact.message}
               <textarea
                 name="message"
                 required
                 minLength={10}
                 rows={5}
-                placeholder="What do you need, and by when?"
+                placeholder={t.contact.messagePh}
               />
             </label>
             <label className="terms-check">
               <input type="checkbox" name="terms" required />
               <span>
-                By submitting, you agree to our <Link to="/terms">Terms</Link> and{" "}
-                <Link to="/privacy">Privacy</Link>.
+                {t.contact.terms} <Link to="/terms">{t.footer.terms}</Link> {t.contact.and}{" "}
+                <Link to="/privacy">{t.footer.privacy}</Link>.
               </span>
             </label>
             <button
@@ -226,9 +225,9 @@ export function ContactPage() {
               type="submit"
               disabled={status === "loading"}
             >
-              {status === "loading" ? "Sending…" : "Get a quote"}
+              {status === "loading" ? t.contact.sending : t.contact.send}
             </button>
-            <small>We reply within one business day (CET).</small>
+            <small>{t.contact.reply}</small>
           </form>
         </div>
       </section>

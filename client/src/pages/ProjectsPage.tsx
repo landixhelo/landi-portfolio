@@ -6,11 +6,15 @@ import { CtaBand } from "../components/CtaBand";
 import { Seo } from "../components/Seo";
 import { useReveal } from "../hooks/useReveal";
 import { SITE } from "../lib/site";
-import { CTA, PROJECTS, PROJECTS_SECTION } from "../lib/content";
+import { useLanguage } from "../i18n/LanguageContext";
+import { getUi } from "../i18n/ui";
+import { CASE_META, PROJECTS, PROJECTS_SECTION } from "../lib/content";
 
 export function ProjectsPage() {
   useReveal();
   const { hash } = useLocation();
+  const { lang } = useLanguage();
+  const t = getUi(lang);
 
   useEffect(() => {
     if (!hash) return;
@@ -39,7 +43,6 @@ export function ProjectsPage() {
         title="Case Studies | DevByLand Work"
         description={`${PROJECTS_SECTION.title}. ${PROJECTS_SECTION.text}`}
         path="/projects"
-        keywords={`web portfolio Europe, e-commerce case study, booking system, ${SITE.keywords}`}
         jsonLd={jsonLd}
       />
       <Navbar />
@@ -82,17 +85,20 @@ export function ProjectsPage() {
                     </p>
                   </div>
                   <h2>{p.title}</h2>
+                  <p className="case-badge">
+                    {CASE_META[p.client as keyof typeof CASE_META].badge[lang]}
+                  </p>
                   <dl className="project-details">
                     <div>
-                      <dt>Problem</dt>
+                      <dt>{t.projects.problem}</dt>
                       <dd>{p.problem}</dd>
                     </div>
                     <div>
-                      <dt>What we built</dt>
+                      <dt>{t.projects.built}</dt>
                       <dd>{p.built}</dd>
                     </div>
                     <div>
-                      <dt>Results</dt>
+                      <dt>{t.projects.results}</dt>
                       <dd>
                         <ul className="case-results">
                           {p.results.map((r) => (
@@ -108,12 +114,16 @@ export function ProjectsPage() {
                         <span key={m}>{m}</span>
                       ))}
                     </div>
-                    {p.liveUrl ? (
-                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-                        View live site →
+                    {CASE_META[p.client as keyof typeof CASE_META].liveUrl ? (
+                      <a
+                        href={CASE_META[p.client as keyof typeof CASE_META].liveUrl!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t.projects.live} →
                       </a>
                     ) : (
-                      <Link to="/contact">Similar project? →</Link>
+                      <Link to="/contact">{t.projects.similar} →</Link>
                     )}
                   </div>
                 </div>
@@ -123,7 +133,7 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      <CtaBand title={CTA.final.title} text={CTA.final.text} cta={CTA.final.cta} />
+      <CtaBand variant="final" />
       <Footer />
     </>
   );
