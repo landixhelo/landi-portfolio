@@ -5,7 +5,7 @@ import { Logo } from "../components/Logo";
 import { LangSwitch } from "../components/LangSwitch";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
-import { CASE_META, PACKAGES, SHOW_TESTIMONIALS, STATS, TESTIMONIALS } from "../lib/content";
+import { BUDGET_RANGES, CASE_META, PACKAGES, SHOW_TESTIMONIALS, STATS, TESTIMONIALS } from "../lib/content";
 import { SITE } from "../lib/site";
 
 type IconName =
@@ -362,7 +362,7 @@ const plans = {
         "CMS i thjeshtë",
         "30 ditë mbështetje",
       ],
-      affects: "Integrime shtesë ose dizajn custom ndikojnë te oferta.",
+      affects: "Faqe shtesë, integrime ose funksione të avancuara ndikojnë te oferta.",
     },
     {
       name: "Full Platform",
@@ -403,7 +403,7 @@ const plans = {
         "Simple CMS",
         "30 days support",
       ],
-      affects: "Extra integrations or custom design affect the quote.",
+      affects: "Extra pages, integrations or advanced features affect the quote.",
     },
     {
       name: "Full Platform",
@@ -433,7 +433,7 @@ const faqData = {
     ],
     [
       "Sa kohë zgjat një projekt?",
-      "Një landing page zakonisht 1–2 javë; një faqe me funksione 3–5 javë. Afati konfirmohet në ofertë.",
+      "Një landing page zakonisht 1–2 javë, një faqe me funksione 2–4 javë dhe një platformë e plotë 4–8 javë. Afati konfirmohet në ofertë.",
     ],
     [
       "A ofroni mbështetje pas lançimit?",
@@ -463,7 +463,7 @@ const faqData = {
     ],
     [
       "How long does a project take?",
-      "A landing page usually takes 1–2 weeks; a feature-rich website 3–5 weeks. Timing is confirmed in your quote.",
+      "A landing page usually takes 1–2 weeks, a website with features 2–4 weeks and a full platform 4–8 weeks. Timing is confirmed in your quote.",
     ],
     [
       "Do you offer support after launch?",
@@ -596,7 +596,7 @@ function ProjectVisual({ name, theme }: { name: string; theme: string }) {
 }
 
 function AnimatedNumber({ value }: { value: string }) {
-  const [display, setDisplay] = useState("0");
+  const [display, setDisplay] = useState(value);
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -604,6 +604,8 @@ function AnimatedNumber({ value }: { value: string }) {
     if (!node) return;
     const target = Number.parseInt(value, 10);
     const suffix = value.replace(String(target), "");
+    // The HTML ships with the real number; reset it only once JS can animate it.
+    setDisplay(`0${suffix}`);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -1286,12 +1288,11 @@ export function HomePage() {
                 <label>
                   {t.budget}
                   <select name="budget" defaultValue="Not sure yet" required>
-                    <option value="Under €1,000">Under €1,000</option>
-                    <option value="€1,000 – €2,500">€1,000 – €2,500</option>
-                    <option value="€2,500 – €5,000">€2,500 – €5,000</option>
-                    <option value="€5,000 – €10,000">€5,000 – €10,000</option>
-                    <option value="€10,000+">€10,000+</option>
-                    <option value="Not sure yet">Not sure yet</option>
+                    {BUDGET_RANGES.map((range) => (
+                      <option value={range} key={range}>
+                        {range}
+                      </option>
+                    ))}
                   </select>
                 </label>
               </div>

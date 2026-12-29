@@ -65,7 +65,7 @@ export const SERVICES: ServicePage[] = [
       },
       {
         q: "How long does development take?",
-        a: "A website takes 2–4 weeks, a custom platform 6–12 weeks, depending on features.",
+        a: "A landing page takes 1–2 weeks, a website with features 2–4 weeks and a full platform 4–8 weeks, depending on scope.",
       },
     ],
   },

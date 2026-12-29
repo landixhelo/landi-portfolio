@@ -57,9 +57,6 @@ export function Seo({
         content="nqRULRxd_N5WUXjujWHsgoYpuU8ZwRoXHWoGYWuWxIA"
       />
       <link rel="canonical" href={url} />
-      <link rel="alternate" hrefLang="en" href={url} />
-      <link rel="alternate" hrefLang="sq" href={url} />
-      <link rel="alternate" hrefLang="x-default" href={url} />
 
       <meta property="og:type" content={type} />
       <meta property="og:site_name" content={SITE.name} />

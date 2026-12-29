@@ -155,7 +155,7 @@ export const PACKAGES = [
     timeline: "Typical timeline: 1–2 weeks",
     desc: "A professional site that explains what you do and turns visits into enquiries.",
     features: [
-      "Up to 5 pages, mobile-first design",
+      "Professional landing page, mobile-first design",
       "Contact form and WhatsApp CTA",
       "Essential technical SEO",
       "Fast delivery",
@@ -170,12 +170,12 @@ export const PACKAGES = [
     timeline: "Typical timeline: 2–4 weeks",
     desc: "For brands that need more than a static brochure site.",
     features: [
-      "Up to 10 pages",
+      "Up to 6 pages",
       "Custom UI design",
       "Integrations (maps, payments, email)",
       "Performance optimisation",
     ],
-    affects: "Extra integrations, CMS or custom design affect the quote.",
+    affects: "Extra pages, integrations or advanced features affect the quote.",
     featured: true,
   },
   {
@@ -188,7 +188,7 @@ export const PACKAGES = [
       "E-commerce, rental or booking",
       "Admin panel and database",
       "User accounts and auth",
-      "Deployment and maintenance",
+      "Deployment, training and support",
     ],
     affects: "Scope, integrations and user roles drive the final fixed price.",
     featured: false,
@@ -198,7 +198,7 @@ export const PACKAGES = [
 export const FAQS = [
   {
     q: "How long does a project take?",
-    a: "A business website usually takes 2–4 weeks. An e-commerce store 4–8 weeks. A custom web app 6–12 weeks. Timing is confirmed in your quote.",
+    a: "A landing page usually takes 1–2 weeks, a website with features 2–4 weeks and a full platform 4–8 weeks. Timing is confirmed in your quote.",
   },
   {
     q: "Do you work with clients outside Albania?",
@@ -253,10 +253,10 @@ export const PROJECT_TYPES = [
 ] as const;
 
 export const BUDGET_RANGES = [
-  "Under €1,000",
+  "€150 – €350",
+  "€350 – €550",
+  "€550 – €1,000",
   "€1,000 – €2,500",
-  "€2,500 – €5,000",
-  "€5,000 – €10,000",
-  "€10,000+",
+  "€2,500+",
   "Not sure yet",
 ] as const;
