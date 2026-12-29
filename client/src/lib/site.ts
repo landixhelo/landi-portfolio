@@ -1,7 +1,7 @@
 export const SITE = {
   name: "DevByLand",
   url: "https://www.devbyland.com",
-  email: "hello@devbyland.com",
+  email: "devbyland@gmail.com",
   phoneDisplay: "+355 68 900 1257",
   phoneE164: "+355689001257",
   whatsappUrl: "https://wa.me/355689001257",

@@ -34,7 +34,7 @@ async function sendViaSmtp(payload: {
     },
   });
 
-  const to = process.env.CONTACT_TO ?? "hello@devbyland.com";
+  const to = process.env.CONTACT_TO ?? "devbyland@gmail.com";
   const from =
     process.env.CONTACT_FROM ?? "DevByLand <noreply@devbyland.com>";
   const subjectLine =
@@ -128,7 +128,7 @@ export default async function handler(
     console.error("Contact API failed:", err);
     return res.status(500).json({
       ok: false,
-      error: "Dërgimi dështoi. Provo WhatsApp ose email: hello@devbyland.com",
+      error: "Dërgimi dështoi. Provo WhatsApp ose email: devbyland@gmail.com",
     });
   }
 }
