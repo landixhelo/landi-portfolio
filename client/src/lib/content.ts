@@ -64,42 +64,67 @@ export const STATS = {
 
 /** Badge copy and live URL for each case study. One place to edit. */
 export const CASE_META = {
+  AruLand: {
+    liveUrl: "https://aruland.netlify.app/" as string | null,
+    img: "/img/projects/aruland.webp" as string | null,
+    badge: { en: "Live project", sq: "Projekt live" },
+  },
+  "Auto Rental": {
+    liveUrl: "https://www.rentalcaral.com/" as string | null,
+    img: "/img/projects/auto-rental.webp" as string | null,
+    badge: { en: "Live project", sq: "Projekt live" },
+  },
   Tavolina: {
     liveUrl: null as string | null,
+    img: null as string | null,
     badge: { en: "Concept project", sq: "Projekt koncept" },
-  },
-  "Stitch Bear": {
-    liveUrl: null as string | null,
-    badge: { en: "Concept project", sq: "Projekt koncept" },
-  },
-  AutoRent: {
-    liveUrl: "https://www.rentalcaral.com/",
-    badge: { en: "Live project", sq: "Projekt live" },
   },
 } as const;
 
 export const PROJECTS: CaseStudy[] = [
   {
-    slug: "stitch-bear",
-    className: "project-card--featured project-card--stitch",
-    img: "/img/projects/stitch-bear.png",
-    alt: "Stitch Bear e-commerce storefront",
-    client: "Stitch Bear",
-    industry: "Retail / handmade gifts",
+    slug: "aruland",
+    className: "project-card--featured project-card--aruland",
+    img: "/img/projects/aruland.webp",
+    alt: "AruLand Toy Store home page",
+    client: "AruLand",
+    industry: "Retail / toys",
     tag: "E-commerce",
-    title: "Stitch Bear — online store for a handmade brand",
+    title: "AruLand — online toy store with cash on delivery",
     problem:
-      "Sales lived only on social media. There was no clear catalogue or checkout path.",
+      "A toy store needs one clear place where parents can browse, compare prices and order.",
     built:
-      "A visual online store with catalogue, simple checkout and an admin area for products and orders.",
+      "An online store in Albanian and English with categories, search, wishlist, cart and order tracking.",
     results: [
-      "Shorter path from discovery to purchase",
-      "Products presented as a proper brand, not a feed",
-      "Orders managed in one place",
+      "Every product has its own page with a price",
+      "Customers can order and pay cash on delivery",
+      "Delivery terms for Albania and Kosovo are visible up front",
     ],
-    meta: ["React", "Node.js", "Stripe-ready"],
+    meta: ["E-commerce", "SQ / EN", "Cash on delivery"],
     delay: "",
-    liveUrl: null,
+    liveUrl: "https://aruland.netlify.app/",
+  },
+  {
+    slug: "auto-rental",
+    className: "project-card--autorent",
+    img: "/img/projects/auto-rental.webp",
+    alt: "Auto Rental website: hero, date search and car list with daily prices",
+    client: "Auto Rental",
+    industry: "Car rental",
+    tag: "Rental",
+    title: "Auto Rental — fleet search and online booking",
+    problem:
+      "Availability and bookings were handled by phone and spreadsheets.",
+    built:
+      "Rental platform with fleet filters, online booking and an admin panel for reservations.",
+    results: [
+      "Customers can book without calling first",
+      "Staff see availability in one system",
+      "Higher-quality enquiries",
+    ],
+    meta: ["React", "Node.js", "PostgreSQL"],
+    delay: " reveal-delay-1",
+    liveUrl: "https://www.rentalcaral.com/",
   },
   {
     slug: "tavolina",
@@ -120,30 +145,8 @@ export const PROJECTS: CaseStudy[] = [
       "One screen for staff to manage the floor",
     ],
     meta: ["React", "Node.js", "POS"],
-    delay: " reveal-delay-1",
-    liveUrl: null,
-  },
-  {
-    slug: "rental-car",
-    className: "project-card--autorent",
-    img: "/img/projects/autorent.png",
-    alt: "AutoRent car rental booking platform",
-    client: "AutoRent",
-    industry: "Car rental",
-    tag: "Rental",
-    title: "AutoRent — fleet search and online booking",
-    problem:
-      "Availability and bookings were handled by phone and spreadsheets.",
-    built:
-      "Rental platform with fleet filters, online booking and an admin panel for reservations.",
-    results: [
-      "Customers can book without calling first",
-      "Staff see availability in one system",
-      "Higher-quality enquiries",
-    ],
-    meta: ["React", "Node.js", "PostgreSQL"],
     delay: " reveal-delay-2",
-    liveUrl: "https://www.rentalcaral.com/",
+    liveUrl: null,
   },
 ];
 

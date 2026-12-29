@@ -802,6 +802,17 @@ html {
   margin-left: 8px;
   padding: 2px 25px;
 }
+.project-visual:has(.project-shot) {
+  display: flex;
+  flex-direction: column;
+}
+.project-shot {
+  flex: 1 1 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: left top;
+  width: 100%;
+}
 .visual-orange {
   background: #d9511e;
 }
@@ -2320,6 +2331,9 @@ img {
   height: 100%;
   object-fit: cover;
   width: 100%;
+}
+#aruland .portfolio-media img {
+  object-position: left top;
 }
 .service-detail-layout {
   display: grid;

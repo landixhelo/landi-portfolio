@@ -272,6 +272,26 @@ const serviceData = {
 const projects = {
   sq: [
     {
+      name: "AruLand",
+      type: "E-commerce",
+      headline: "Një dyqan lodrash ku porosia bëhet lehtë.",
+      problem: "Prindërit duan një vend të qartë ku të shohin, krahasojnë dhe porosisin.",
+      solution: "Dyqan shqip dhe anglisht me kategori, kërkim, shportë dhe gjurmim porosie.",
+      result: "Klienti porosit online dhe paguan kur i vjen paketa.",
+      tags: ["E-commerce", "SQ / EN", "Pagesë në dorëzim"],
+      theme: "cream",
+    },
+    {
+      name: "Auto Rental",
+      type: "Sistem qiraje",
+      headline: "Nga kërkimi i makinës te rezervimi në pak minuta.",
+      problem: "Disponueshmëria kontrollohej manualisht.",
+      solution: "Flotë, filtra dhe rezervime në një sistem të vetëm.",
+      result: "Kërkesa më cilësore dhe menaxhim më i shpejtë.",
+      tags: ["React", "Node.js", "API"],
+      theme: "blue",
+    },
+    {
       name: "Tavolina",
       type: "Platformë rezervimi",
       headline: "Rezervime restoranti, pa telefonata të humbura.",
@@ -281,28 +301,28 @@ const projects = {
       tags: ["React", "Node.js", "PostgreSQL"],
       theme: "orange",
     },
+  ],
+  en: [
     {
-      name: "Stitch Bear",
+      name: "AruLand",
       type: "E-commerce",
-      headline: "Një dyqan i ngrohtë për dhurata personale.",
-      problem: "Produktet unike humbnin në një prezantim të paqartë.",
-      solution: "Katalog vizual me personalizim dhe checkout të thjeshtë.",
-      result: "Rrugë më e shkurtër nga zbulimi te porosia.",
-      tags: ["React", "Stripe", "Vercel"],
+      headline: "A toy store where ordering is easy.",
+      problem: "Parents want one clear place to browse, compare prices and order.",
+      solution: "A store in Albanian and English with categories, search, cart and order tracking.",
+      result: "Customers order online and pay when the parcel arrives.",
+      tags: ["E-commerce", "SQ / EN", "Cash on delivery"],
       theme: "cream",
     },
     {
-      name: "AutoRent",
-      type: "Sistem qiraje",
-      headline: "Nga kërkimi i makinës te rezervimi në pak minuta.",
-      problem: "Disponueshmëria kontrollohej manualisht.",
-      solution: "Flotë, filtra dhe rezervime në një sistem të vetëm.",
-      result: "Kërkesa më cilësore dhe menaxhim më i shpejtë.",
+      name: "Auto Rental",
+      type: "Rental system",
+      headline: "From finding a car to booking it in minutes.",
+      problem: "Availability was checked manually.",
+      solution: "Fleet, filters and reservations in one system.",
+      result: "Better enquiries and faster management.",
       tags: ["React", "Node.js", "API"],
       theme: "blue",
     },
-  ],
-  en: [
     {
       name: "Tavolina",
       type: "Booking platform",
@@ -312,26 +332,6 @@ const projects = {
       result: "Less admin and a better customer experience.",
       tags: ["React", "Node.js", "PostgreSQL"],
       theme: "orange",
-    },
-    {
-      name: "Stitch Bear",
-      type: "E-commerce",
-      headline: "A warm online store for personal gifts.",
-      problem: "Unique products were lost in an unclear presentation.",
-      solution: "A visual catalogue with customisation and simple checkout.",
-      result: "A shorter journey from discovery to purchase.",
-      tags: ["React", "Stripe", "Vercel"],
-      theme: "cream",
-    },
-    {
-      name: "AutoRent",
-      type: "Rental system",
-      headline: "From finding a car to booking it in minutes.",
-      problem: "Availability was checked manually.",
-      solution: "Fleet, filters and reservations in one system.",
-      result: "Better enquiries and faster management.",
-      tags: ["React", "Node.js", "API"],
-      theme: "blue",
     },
   ],
 };
@@ -505,6 +505,8 @@ function SectionHeading({
 }
 
 function ProjectVisual({ name, theme }: { name: string; theme: string }) {
+  const { img, liveUrl } = CASE_META[name as keyof typeof CASE_META];
+
   return (
     <div
       className={`project-visual visual-${theme}`}
@@ -515,7 +517,7 @@ function ProjectVisual({ name, theme }: { name: string; theme: string }) {
         <span />
         <span />
         <span />
-        <div>www.{name.toLowerCase().replace(" ", "")}.al</div>
+        <div>{liveUrl ? new URL(liveUrl).host : name}</div>
       </div>
       {name === "Tavolina" && (
         <div className="tavolina-ui">
@@ -539,57 +541,8 @@ function ProjectVisual({ name, theme }: { name: string; theme: string }) {
           </div>
         </div>
       )}
-      {name === "Stitch Bear" && (
-        <div className="bear-ui">
-          <div className="mini-nav">
-            <b>Stitch Bear</b>
-            <span>Shop &nbsp; Our story &nbsp; Cart (0)</span>
-          </div>
-          <div className="bear-grid">
-            <div>
-              <small>MADE FOR YOU</small>
-              <strong>
-                Little gifts.
-                <br />
-                Big feelings.
-              </strong>
-              <button>Shop gifts</button>
-            </div>
-            <div className="bear-shape">
-              <span>SB</span>
-            </div>
-          </div>
-          <div className="product-dots">
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-      )}
-      {name === "AutoRent" && (
-        <div className="auto-ui">
-          <div className="mini-nav">
-            <b>AUTORENT</b>
-            <span>Fleet &nbsp; Locations &nbsp; Support</span>
-          </div>
-          <div className="auto-copy">
-            <small>DRIVE YOUR WAY</small>
-            <strong>
-              Find the right car
-              <br />
-              for every road.
-            </strong>
-          </div>
-          <div className="car-shape">
-            <span />
-            <span />
-          </div>
-          <div className="search-strip">
-            <span>Pick-up</span>
-            <span>Return</span>
-            <button>Search cars</button>
-          </div>
-        </div>
+      {img && (
+        <img className="project-shot" src={img} alt="" loading="lazy" decoding="async" />
       )}
     </div>
   );
