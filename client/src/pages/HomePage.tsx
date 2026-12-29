@@ -6,6 +6,7 @@ import { LangSwitch } from "../components/LangSwitch";
 import { Seo } from "../components/Seo";
 import { useLanguage } from "../i18n/LanguageContext";
 import { BUDGET_RANGES, CASE_META, PACKAGES, SHOW_TESTIMONIALS, STATS, TESTIMONIALS } from "../lib/content";
+import { quoteWhatsAppUrl, sendQuote } from "../lib/quote";
 import { SITE } from "../lib/site";
 
 type IconName =
@@ -590,6 +591,7 @@ export function HomePage() {
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
   );
+  const [fallbackUrl, setFallbackUrl] = useState("");
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const t = copy[language];
@@ -671,34 +673,15 @@ export function HomePage() {
       setFormStatus("error");
       return;
     }
+    const quote = { name, email, company, projectType, budget, message };
+    setFallbackUrl("");
     setFormStatus("loading");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          company,
-          projectType,
-          budget,
-          message,
-          _replyto: email,
-          _subject: `DevByLand quote: ${projectType || "project"} — ${name}`,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-      const json = (await res.json()) as { success?: string | boolean };
-      if (!res.ok || json.success === "false" || json.success === false) {
-        throw new Error("Send failed");
-      }
+      await sendQuote(quote);
       setFormStatus("success");
       form.reset();
     } catch {
+      setFallbackUrl(quoteWhatsAppUrl(quote));
       setFormStatus("error");
     }
   };
@@ -1292,6 +1275,11 @@ export function HomePage() {
                         ? "Përgjigjemi brenda një dite pune."
                         : "We reply within one business day."}
               </small>
+              {formStatus === "error" && fallbackUrl && (
+                <a className="form-fallback" href={fallbackUrl} target="_blank" rel="noreferrer">
+                  {language === "sq" ? "Dërgoje në WhatsApp" : "Send it on WhatsApp instead"}
+                </a>
+              )}
             </form>
           </div>
         </section>

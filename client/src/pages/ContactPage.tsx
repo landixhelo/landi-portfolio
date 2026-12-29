@@ -7,6 +7,7 @@ import { useReveal } from "../hooks/useReveal";
 import { useLanguage } from "../i18n/LanguageContext";
 import { getUi } from "../i18n/ui";
 import { BUDGET_RANGES, PROJECT_TYPES } from "../lib/content";
+import { quoteWhatsAppUrl, sendQuote } from "../lib/quote";
 import { SITE } from "../lib/site";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -17,6 +18,7 @@ export function ContactPage() {
   const t = getUi(lang);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [fallbackUrl, setFallbackUrl] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,51 +40,28 @@ export function ContactPage() {
     const terms = data.get("terms") === "on";
 
     if (!terms || name.length < 2 || message.length < 10 || !email) {
+      setFallbackUrl("");
       setStatus("error");
       setErrorMsg(t.contact.errorFields);
       return;
     }
 
+    const quote = { name, email, company, projectType, budget, message };
+    setFallbackUrl("");
     setStatus("loading");
     setErrorMsg("");
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          company,
-          projectType,
-          budget,
-          message,
-          _replyto: email,
-          _subject: `DevByLand quote: ${projectType || "project"} — ${name}`,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-
-      const json = (await res.json()) as {
-        success?: string | boolean;
-        message?: string;
-        error?: string;
-      };
-
-      if (!res.ok || json.success === "false" || json.success === false) {
-        throw new Error(json.message || json.error || "Send failed");
-      }
-
+      await sendQuote(quote);
       setStatus("success");
       form.reset();
     } catch {
+      setFallbackUrl(quoteWhatsAppUrl(quote));
       setStatus("error");
       setErrorMsg(
-        `Something went wrong. Email us at ${SITE.email} or WhatsApp ${SITE.phoneDisplay}.`
+        lang === "sq"
+          ? `Diçka shkoi keq. Na shkruaj te ${SITE.email}.`
+          : `Something went wrong. Email us at ${SITE.email}.`
       );
     }
   }
@@ -136,7 +115,7 @@ export function ContactPage() {
                 {t.contact.success}
               </p>
             )}
-            {status === "error" && (
+            {status === "error" && !fallbackUrl && (
               <p className="form-alert form-alert--err" role="alert">
                 {errorMsg}
               </p>
@@ -227,6 +206,14 @@ export function ContactPage() {
             >
               {status === "loading" ? t.contact.sending : t.contact.send}
             </button>
+            {status === "error" && fallbackUrl && (
+              <>
+                <p className="form-alert form-alert--err">{errorMsg}</p>
+                <a className="form-fallback" href={fallbackUrl} target="_blank" rel="noreferrer">
+                  {lang === "sq" ? "Dërgoje në WhatsApp" : "Send it on WhatsApp instead"}
+                </a>
+              </>
+            )}
             <small>{t.contact.reply}</small>
           </form>
         </div>

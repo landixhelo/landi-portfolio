@@ -1574,6 +1574,17 @@ html {
 .contact-form .btn {
   width: 100%;
 }
+.form-fallback {
+  border: 1px solid #25d366;
+  border-radius: 10px;
+  color: white;
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 12px;
+  padding: 13px;
+  text-align: center;
+}
 .contact-form > small {
   color: #8f8b85;
   display: block;

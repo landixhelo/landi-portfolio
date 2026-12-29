@@ -6,6 +6,8 @@ export type ContactPayload = {
   email: string;
   subject?: string;
   service: string;
+  company?: string;
+  budget?: string;
   message: string;
 };
 
@@ -40,7 +42,9 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
     text: [
       `Emri: ${payload.name}`,
       `Email: ${payload.email}`,
+      `Kompania: ${payload.company || "-"}`,
       `Shërbimi: ${payload.service}`,
+      `Buxheti: ${payload.budget || "-"}`,
       `Subjekti: ${payload.subject || "-"}`,
       "",
       "Mesazhi:",
@@ -50,7 +54,9 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
       <h2>Mesazh i ri nga faqja</h2>
       <p><strong>Emri:</strong> ${escapeHtml(payload.name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(payload.email)}</p>
+      <p><strong>Kompania:</strong> ${escapeHtml(payload.company || "-")}</p>
       <p><strong>Shërbimi:</strong> ${escapeHtml(payload.service)}</p>
+      <p><strong>Buxheti:</strong> ${escapeHtml(payload.budget || "-")}</p>
       <p><strong>Subjekti:</strong> ${escapeHtml(payload.subject || "-")}</p>
       <p><strong>Mesazhi:</strong></p>
       <p>${escapeHtml(payload.message).replace(/\n/g, "<br>")}</p>

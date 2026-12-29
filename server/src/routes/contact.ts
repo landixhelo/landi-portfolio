@@ -9,7 +9,8 @@ const contactSchema = z.object({
   subject: z.string().trim().max(200).optional().or(z.literal("")),
   service: z.string().trim().min(1).max(100),
   message: z.string().trim().min(10).max(5000),
-  terms: z.literal(true),
+  company: z.string().trim().max(200).optional(),
+  budget: z.string().trim().max(100).optional(),
 });
 
 const contactLimiter = rateLimit({
@@ -33,7 +34,7 @@ router.post("/", contactLimiter, async (req, res) => {
   }
 
   try {
-    const { terms: _terms, ...payload } = parsed.data;
+    const payload = parsed.data;
     await sendContactEmail({
       ...payload,
       subject: payload.subject || undefined,
