@@ -74,10 +74,10 @@ export const CASE_META = {
     img: "/img/projects/auto-rental.webp" as string | null,
     badge: { en: "Live project", sq: "Projekt live" },
   },
-  Tavolina: {
+  EstateHub: {
     liveUrl: null as string | null,
-    img: null as string | null,
-    badge: { en: "Concept project", sq: "Projekt koncept" },
+    img: "/img/projects/estatehub.webp" as string | null,
+    badge: { en: "Demo product", sq: "Produkt demo" },
   },
 } as const;
 
@@ -127,24 +127,24 @@ export const PROJECTS: CaseStudy[] = [
     liveUrl: "https://www.rentalcaral.com/",
   },
   {
-    slug: "tavolina",
-    className: "project-card--tavolina",
-    img: "/img/projects/tavolina.png",
-    alt: "Tavolina hospitality ordering system",
-    client: "Tavolina",
-    industry: "Hospitality",
-    tag: "Hospitality",
-    title: "Tavolina — digital menu and ordering for venues",
+    slug: "estatehub",
+    className: "project-card--estatehub",
+    img: "/img/projects/estatehub.webp",
+    alt: "EstateHub real estate website: hero, property search and featured listings",
+    client: "EstateHub",
+    industry: "Real estate",
+    tag: "Real estate",
+    title: "EstateHub — a ready-to-brand website for real estate agencies",
     problem:
-      "Paper menus and manual order handling slowed service and created mistakes.",
+      "Agencies need one place where buyers and tenants can find the right property and contact an advisor.",
     built:
-      "Digital menu, table ordering flow and a POS-style admin for bars and restaurants.",
+      "A demo website with sale, rent and commercial listings, search by city, type and price, and advisor profiles.",
     results: [
-      "Fewer missed or handwritten orders",
-      "Faster service at the table",
-      "One screen for staff to manage the floor",
+      "Visitors can filter listings instead of scrolling through posts",
+      "Every advisor has a profile clients can contact",
+      "Can be adapted to an agency's own brand and listings",
     ],
-    meta: ["React", "Node.js", "POS"],
+    meta: ["Next.js", "Property search", "White-label"],
     delay: " reveal-delay-2",
     liveUrl: null,
   },

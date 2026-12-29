@@ -293,14 +293,14 @@ const projects = {
       theme: "blue",
     },
     {
-      name: "Tavolina",
-      type: "Platformë rezervimi",
-      headline: "Rezervime restoranti, pa telefonata të humbura.",
-      problem: "Proces manual dhe konfirmime të ngadalta.",
-      solution: "Platformë e qartë me orare dhe menaxhim tavolinash.",
-      result: "Më pak punë manuale dhe eksperiencë më e mirë për klientin.",
-      tags: ["React", "Node.js", "PostgreSQL"],
-      theme: "orange",
+      name: "EstateHub",
+      type: "Pasuri të paluajtshme",
+      headline: "Faqe gati për agjenci imobiliare.",
+      problem: "Klientët duan ta gjejnë shpejt pronën e duhur dhe të flasin me një agjent.",
+      solution: "Prona për shitje dhe qira, kërkim sipas qytetit, tipit dhe çmimit, profile agjentësh.",
+      result: "Përshtatet me markën dhe pronat e çdo agjencie.",
+      tags: ["Next.js", "Kërkim pronash", "White-label"],
+      theme: "blue",
     },
   ],
   en: [
@@ -325,14 +325,14 @@ const projects = {
       theme: "blue",
     },
     {
-      name: "Tavolina",
-      type: "Booking platform",
-      headline: "Restaurant bookings, without missed calls.",
-      problem: "Manual process and slow confirmations.",
-      solution: "A clear platform with time slots and table management.",
-      result: "Less admin and a better customer experience.",
-      tags: ["React", "Node.js", "PostgreSQL"],
-      theme: "orange",
+      name: "EstateHub",
+      type: "Real estate",
+      headline: "A ready-to-brand website for agencies.",
+      problem: "Clients want to find the right property fast and talk to an advisor.",
+      solution: "Sale and rental listings, search by city, type and price, and advisor profiles.",
+      result: "Adapts to any agency's brand and listings.",
+      tags: ["Next.js", "Property search", "White-label"],
+      theme: "blue",
     },
   ],
 };
@@ -520,28 +520,6 @@ function ProjectVisual({ name, theme }: { name: string; theme: string }) {
         <span />
         <div>{liveUrl ? new URL(liveUrl).host : name}</div>
       </div>
-      {name === "Tavolina" && (
-        <div className="tavolina-ui">
-          <div className="mini-nav">
-            <b>Tavolina.</b>
-            <span>Explore &nbsp; About &nbsp; Sign in</span>
-          </div>
-          <div className="mini-hero">
-            <small>TABLE, SET, ENJOY.</small>
-            <strong>
-              Your table is
-              <br />
-              waiting.
-            </strong>
-            <button>Find a table</button>
-          </div>
-          <div className="mini-card-row">
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-      )}
       {img && (
         <img className="project-shot" src={img} alt="" loading="lazy" decoding="async" />
       )}
