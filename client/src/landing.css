@@ -2485,10 +2485,28 @@ a.service-card {
   }
 }
 
-.logo img {
-  display: block;
-  height: 36px;
-  width: auto;
+.logo-word {
+  display: inline-block;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+  padding-bottom: 11px;
+  position: relative;
+}
+.logo-word b {
+  color: var(--orange);
+  font-weight: inherit;
+}
+.logo-word::after {
+  background: var(--orange);
+  border-radius: 2px;
+  bottom: 0;
+  content: "";
+  height: 2px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 18px;
 }
 .nav-lang--menu {
   display: none;

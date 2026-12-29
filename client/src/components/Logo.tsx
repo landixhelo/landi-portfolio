@@ -12,7 +12,9 @@ export function Logo({ light = false }: Props) {
       to="/"
       aria-label={`${SITE.name} home`}
     >
-      <img src="/img/logo-new.svg" alt="" width="36" height="36" />
+      <span className="logo-word" aria-hidden="true">
+        dev<b>by</b>land
+      </span>
     </Link>
   );
 }
